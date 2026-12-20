@@ -1,44 +1,44 @@
 class Solution {
-
 public:
     void solveSudoku(vector<vector<char>>& board) {
-        solve(board);
-        //return board;
+        vector<vector<char>> ans;
+        f( board);
+        //return ans;
     }
 
-    bool solve(vector<vector<char>> &board){
-        for(int i = 0; i < 9; i++){
-            for(int j = 0; j < 9; j++){
-                if(board[i][j]== '.'){
-                    for(char c = '1'; c <= '9'; c++){
-                        if(isSafe(i, j, board, c)){
-                            board[i][j] = c;
-                            if(solve(board)==true){
+    bool f(vector<vector<char>> &board){
+        for(int row = 0; row < 9; row ++){
+            for(int col = 0; col <9 ; col++){
+                if(board[row][col] == '.'){
+                    for(int i = 1; i <=9; i++){
+                        if(isSafe(row, col, board, i)){
+                            board[row][col] = i + '0';
+                            if(f(board)){ 
                                 return true;
                             }
-                            board[i][j] = '.';
-                            
-                                                
+                            else{
+                                board[row][col] = '.';
+                            }
                         }
                     }
-                    return false; 
+                return false;
                 }
+                //return true;
             }
         }
-        
-        return true;
+    return true;
     }
-    bool isSafe(int i, int j, vector<vector<char>> &board, char c){
-        for(int z = 0; z < 9; z++){
-            if(board[i][z] == c) return false;
-            if(board[z][j] == c) return false;
-            if(board[3 * (i/3) + z/3][3 * (j/3) + z%3] == c) return false;
-            
+    bool isSafe(int row, int col, vector<vector<char>> &board, int i ){
+        int startrow = (row/3) * 3, startcol = (col/3) * 3;
+        for(int z = startrow; z <= startrow + 2; z++){
+                for(int j = startcol; j <= startcol + 2; j++){
+                    if(board[z][j] == i + '0') return false;
+                }
+            }
+        for(int j = 0; j < 9; j++){
+            if(board[row][j] == i + '0')  return false;
+            if(board[j][col] == i + '0') return false;
         }
         return true;
     }
-
-
-
-
 };
