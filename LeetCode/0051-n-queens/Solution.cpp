@@ -2,36 +2,34 @@ class Solution {
 public:
     vector<vector<string>> solveNQueens(int n) {
         vector<vector<string>> ans;
-        vector<string> board(n, string(n, '.'));
-        int cols = 0;
-        vector<int> hori(n, 0);
-        vector<int> leftupp(2*n-1, 0);
-        vector<int> rightupp(2*n-1, 0);
-        f(n, board, ans, cols, hori, leftupp, rightupp);
+        vector<string> board(n);
+        string s(n, '.');
+        for(int i = 0; i < n; i++){
+            board[i] = s;
+        }
+        vector<int> leftRow(n,0), upperDiagonal(2*n -1,0), lowerDiagonal(2*n-1,0);
+
+        f(0, ans, board, n, leftRow, upperDiagonal, lowerDiagonal);
         return ans;
     }
+    void f(int cols, vector<vector<string>> &ans, vector<string> &board, int n, vector<int> &leftRow, vector<int> &upperDiagonal, vector<int> &lowerDiagonal){
 
-
-    void f(int n, vector<string> &board, vector<vector<string>> &ans, int cols, vector<int>&hori, vector<int>&leftupp, vector<int>&rightupp){
-        if(cols==n){
-            ans.push_back(board);return;
+        if(cols == n){
+            ans.push_back(board); return;
         }
-        for(int row = 0; row < n; row++){
-            
-            if(hori[row] == 0 && leftupp[row + cols] == 0  && rightupp[n-1 + cols - row] ==  0){
-                 board[row][cols] = 'Q'; 
-                 hori[row] = 1; 
-                 leftupp[row+cols] = 1; 
-                 rightupp[n-1 + cols - row] = 1;
-            
-            
-            f(n, board, ans, cols+1, hori, leftupp, rightupp);
-            board[row][cols] = '.';
-            hori[row] = 0;
-            leftupp[row+cols] = 0;
-            rightupp[n -1 + cols - row] = 0;
+
+        for(int rows = 0; rows < n; rows++){
+            if(leftRow[rows]== 0 && upperDiagonal[n - 1 + cols - rows]== 0 && lowerDiagonal[rows + cols]== 0){
+                board[rows][cols] = 'Q';
+                leftRow[rows] = 1;
+                upperDiagonal[n - 1 + cols - rows] = 1;
+                lowerDiagonal[rows + cols] = 1;
+                f(cols + 1, ans, board, n, leftRow, upperDiagonal, lowerDiagonal);
+                board[rows][cols] = '.';
+                leftRow[rows] = 0;
+                upperDiagonal[n - 1 + cols - rows] = 0;
+                lowerDiagonal[rows + cols] = 0;
             }
         }
-
     }
 };
