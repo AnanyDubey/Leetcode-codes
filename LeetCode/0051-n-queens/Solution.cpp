@@ -3,49 +3,35 @@ public:
     vector<vector<string>> solveNQueens(int n) {
         vector<vector<string>> ans;
         vector<string> board(n, string(n, '.'));
-        int row = 0;
-        f(n, board, ans, row);
+        int cols = 0;
+        vector<int> hori(n, 0);
+        vector<int> leftupp(2*n-1, 0);
+        vector<int> rightupp(2*n-1, 0);
+        f(n, board, ans, cols, hori, leftupp, rightupp);
         return ans;
     }
 
-    void f(int n, vector<string> &board, vector<vector<string>> &ans, int row){
-        if(row == n){
-            ans.push_back(board); return ;
+
+    void f(int n, vector<string> &board, vector<vector<string>> &ans, int cols, vector<int>&hori, vector<int>&leftupp, vector<int>&rightupp){
+        if(cols==n){
+            ans.push_back(board);return;
         }
-        
-            for(int cols = 0; cols < n; cols++){
-                if(isSafe(n, row, cols, board)){
-                    board[row][cols] = 'Q';
-                    f(n, board, ans, row+1);
-                    board[row][cols] = '.';
-                }
-
+        for(int row = 0; row < n; row++){
+            
+            if(hori[row] == 0 && leftupp[row + cols] == 0  && rightupp[n-1 + cols - row] ==  0){
+                 board[row][cols] = 'Q'; 
+                 hori[row] = 1; 
+                 leftupp[row+cols] = 1; 
+                 rightupp[n-1 + cols - row] = 1;
+            
+            
+            f(n, board, ans, cols+1, hori, leftupp, rightupp);
+            board[row][cols] = '.';
+            hori[row] = 0;
+            leftupp[row+cols] = 0;
+            rightupp[n -1 + cols - row] = 0;
             }
+        }
 
-        
-    };
-
-bool isSafe(int n, int row, int cols, vector<string>& board) {
-
-    for (int i = row - 1; i >= 0; i--) {
-
-        // Check same column
-        if (board[i][cols] == 'Q')
-            return false;
-
-        // Check upper-left diagonal
-        int leftCol = cols - (row - i);
-        if (leftCol >= 0 && board[i][leftCol] == 'Q')
-            return false;
-
-        // Check upper-right diagonal
-        int rightCol = cols + (row - i);
-        if (rightCol < n && board[i][rightCol] == 'Q')
-            return false;
     }
-
-    return true;
-}
-
-
 };
